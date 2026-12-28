@@ -11,8 +11,6 @@ for dengue and 0.43 for malaria, but only 0.06 to 0.07 for floods, landslides an
 (0 = usual level, 1 = perfect; simple rules reach 0.167). A disaster counts when at least one person was affected. The version with our best local score did much worse in public. Four past
 years are too few to choose between models that are almost equal.
 
-> **Keep this repo private until the competition ends on 31 March 2027, 23:59 UTC.** See [Status and sharing rules](#status-and-sharing-rules).
-
 **Preparing for an interview?** Read [NOTES.md](NOTES.md): every idea with a picture, results, failures, questions with answers.
 
 ## Results
@@ -142,8 +140,8 @@ docs/figures/               charts
 **The competition is open until 31 March 2027, 23:59 UTC.** On 28 December 2026 we were on place 11 of 84 on the public board. That is not a
 final result: the final ranking uses the other 70% of the municipalities.
 
-- **Private sharing of code outside the team is not allowed** during the competition. That includes inviting an interviewer to this repo.
-- **Public sharing is allowed only if the code is also shared on Kaggle** with the competition, under an open licence. The simple way is to wait.
+- **Private sharing of code outside the team is not allowed** during the competition.
+- **Public sharing is allowed only if the code is also shared on Kaggle** with the competition, under an open licence.
 - **A final top-10 place must publish its notebooks** on Kaggle, with an open licence and a short text, until 14 April 2027.
 - **The data** is CC BY-SA 4.0 and is not in this repo. Other data sources, and looking up what happened in April to June 2025, are forbidden.
 

@@ -408,7 +408,7 @@ flowchart LR
 - Turned Kaggle notebooks into a tested Python package with CI and a one-command demo on synthetic data; found and fixed a label bug caused by numpy views.
 
 **Be ready for these follow-ups**
-- *"Can I see the code?"* Not before the competition ends: private sharing is against the rules. Show this explanation, or the demo idea on made-up data, and offer the code after 31 March 2027.
+- *"Can I see the code?"* Yes, this repo is public since 28 December 2026. The data is not in it; the demo runs on made-up data.
 - *"What was your part?"* Say openly that you worked with an AI assistant (the rules allow it for coding). Then explain one decision and its reason.
 - *"Are you in the top 10?"* Say the place and the date, and that it is the public board. Do not call it a final rank.
 
