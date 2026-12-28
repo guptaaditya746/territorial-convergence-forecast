@@ -81,7 +81,7 @@ def test_numbers_in_the_text():
 def test_demo_table_and_example():
     d = saved("demo/demo.json")
     for key, label in (("march_value", "Repeat March"), ("baseline", "Simple rules (V1)"), ("model", "Our model (V6)"),
-                       ("cheating", "Cheating: trained on the future")):
+                       ("cheating", "Cheating: trained on all rows, test answers included")):
         s, text = d["scores"][key], line(README, label)
         assert f"{s['mean']:.3f} ({signed(s['lo'])} to {signed(s['hi'])})" in text
         assert key == "cheating" or f"{d['hidden_2025'][key]:.3f}" in text

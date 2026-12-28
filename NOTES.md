@@ -60,6 +60,7 @@ flowchart LR
 - **Climatology** is the average of this municipality in this calendar month over the earlier years. It is the reference.
 - 1 = perfect, 0 = no better than usual, below 0 = worse. (The numbers in the picture are an example.)
 - **Diseases:** the error is measured on logs, and larger places count more (weight = square root of the population).
+- **What is a disaster event?** At least one person was affected, in that place and month.
 - **Disasters:** average precision. It asks: are the places with a flood at the top of our list? Only the order counts.
 
 ### 3c. Logs for counts, smoothing for rare events
@@ -68,7 +69,8 @@ flowchart LR
 
 - **Logs:** forecasting 10 instead of 5 is about as wrong as 1,000 instead of 500. Without logs only the big cities would matter.
 - We also mix two forecasts on the log scale: halfway between 0 and 99 is 9, not 49.5.
-- **Smoothing:** a place with no flood in 18 years does not have a risk of zero. We act as if we had seen 6 more years at its overall rate.
+- **Smoothing:** one flood in April should not decide the April forecast alone. We pool the target month with its two neighbours (about 55 months in 18 years) and add 6 pseudo-months at the place's own rate of the last five years.
+- A place without any flood still gets 0. The averages of its department and of places with a similar climate help there.
 
 ### 3d. Features: a snapshot of each place
 
@@ -96,7 +98,7 @@ flowchart LR
 
 ![Honest and cheating scores on made-up data](results/demo/scores.png)
 
-- Same model, but trained on all rows, also later ones: 0.328 instead of 0.244.
+- Same model, but trained on all rows, the test answers included: 0.328 instead of 0.244.
 - The honest estimate (0.244) was near the result on the hidden months (0.208). The cheating one was not.
 
 ### 3g. Gradient boosting
@@ -105,7 +107,7 @@ flowchart LR
 flowchart LR
     A["Start with<br/>the average"] --> B["Small tree 1<br/>learns the error"]
     B --> C["Small tree 2<br/>learns what is left"]
-    C --> D["... about 75 to<br/>155 trees"]
+    C --> D["... about 65 to<br/>155 trees"]
     D --> E["Sum = forecast"]
 ```
 
@@ -223,7 +225,7 @@ flowchart LR
 
 | Bug | Where | Effect | Now |
 |---|---|---|---|
-| The weekly step trained on raw counts, not on counts per four weeks, and then scaled the forecast by weeks/4 again | `weekly_disease_v1.py`, so also V8, V10 and both Rank submissions | Its part of the forecast is up to 25% too high in months with 5 report weeks, unless the model learned to correct it. April 2025 has 5 | Fixed in `models.weekly_disease`; `notebook_labels=True` repeats the old way |
+| The weekly step trained on raw counts, not on counts per four weeks, and then scaled the forecast by weeks/4 again | `weekly_disease_v1.py`, so also V8, V10 and both Rank submissions | Its part of the forecast is up to 25% too high in months with 5 report weeks. The better the model learned the length of a month, the closer to 25%. April 2025 has 5 | Fixed in `models.weekly_disease`; `notebook_labels=True` repeats the old way |
 | December 2024 has no health reports. Two features counted it as a month without cases | `snapshot` in all notebooks with features | Only the final 2025 forecast. On made-up data one place changed by up to 10 cases; the effect on the real score is not measured | Fixed in `features.snapshot` |
 | The score divides by zero if climatology is already perfect | `score` in all notebooks | Not on the real data; it stopped a run on 60 made-up places | Such a group is skipped |
 | The network starts from a March-like level that counts a missing month as zero | `temporal_network_v2.py` | Only training rows of the final 2025 model, never submitted | Not fixed, noted here |
@@ -264,7 +266,7 @@ My error is about half of the error I would make by always forecasting the usual
 **3. Why not a normal random cross-validation?**
 <details><summary>Model answer</summary>
 
-Neighbouring months are similar. With a random split the model sees May 2023 in training and is tested on April 2023. That is impossible in real life. On my made-up data, training on the future lifted the score from 0.244 to 0.328. So I stand in March of each year and use only the past.
+Neighbouring months are similar. With a random split the model sees May 2023 in training and is tested on April 2023. That is impossible in real life. On my made-up data, training on all rows, including the test answers, lifted the score from 0.244 to 0.328. So I stand in March of each year and use only the past.
 
 </details>
 
@@ -370,6 +372,13 @@ First rerun the weekly step with the fix. Then validate on more years and on oth
 <details><summary>Model answer</summary>
 
 For dengue maybe as one signal next to experts. For disasters not yet, the skill is too small. I would also need to check the probabilities, and ask what a false alarm and a missed event cost. And the model shows patterns, not causes.
+
+</details>
+
+**19. What does a false alarm cost, and does your score know that?**
+<details><summary>Model answer</summary>
+
+No, average precision only looks at the order of the places. It does not know that a missed flood may cost much more than a false alarm. For real use I would ask the emergency service how many places they can prepare each month, take that many from the top of my list, and report how many real events are in it. I would also check that the predicted probabilities are right, not only their order.
 
 </details>
 

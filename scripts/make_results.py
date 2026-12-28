@@ -190,10 +190,12 @@ def draw(s):
     left.set_xticks(range(3), [f"truth {a}\nforecast {b}" for a, b in zip(truth, guess)])
     left.set(title="Logs: twice too many counts almost the same everywhere", ylabel="error", ylim=(0, 1.35))
     left.legend(frameon=False, fontsize=9)
-    events, overall = np.arange(0, 7), .03
-    right.plot(events, events/18, color=GREY, marker="s", label="raw rate: events / 18 years")
-    right.plot(events, (events + 6*overall)/(18+6), color=BLUE, marker="o", label="smoothed: pulled towards 3%")
-    right.set(title="Smoothing: never say 0% after 18 quiet years", xlabel="floods in this month, in 18 years", ylabel="estimated risk")
+    events = np.arange(0, 7)  # floods in the target month and its two neighbours; 18 years x 3 months
+    right.plot(events, events/54, color=GREY, marker="s", label="raw rate: floods / 54 months")
+    for recent, colour, text in ((6/60, ORANGE, "recently active: 6 floods in 60 months"), (0, BLUE, "recently quiet: none in 60 months")):
+        right.plot(events, (events + 6*recent)/(54+6), color=colour, marker="o", label=f"smoothed, {text}")
+    right.set(title="Smoothing: the last five years pull the rate", xlabel="floods in these three months of the year, in 18 years",
+              ylabel="estimated risk per month")
     right.legend(frameon=False, fontsize=9)
     finish(figure, FIGURES / "logs_and_smoothing.png", "Arithmetic with made-up numbers.")
     plt.close(figure)

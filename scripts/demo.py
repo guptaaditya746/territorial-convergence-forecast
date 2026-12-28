@@ -132,7 +132,7 @@ def draw_scores(r, path):
     figure, (left, right) = plt.subplots(1, 2, figsize=(12.5, 4.6), width_ratios=[1.5, 1])
     years = list(r["scores"]["model"]["per_year"])
     series = (("march_value", GREY, "repeat March"), ("baseline", YELLOW, "simple rules (V1)"), ("model", BLUE, "our model"),
-              ("cheating", ORANGE, "cheating: trained on the future"))
+              ("cheating", ORANGE, "cheating: test answers in training"))
     for i, (key, colour, name) in enumerate(series):
         s = r["scores"][key]
         left.bar(np.arange(len(years)) + (i-1.5)*.2, list(s["per_year"].values()), width=.19, color=colour, label=name,
@@ -178,7 +178,7 @@ def main():
     r, file = run(args.seed, full=args.full, log=lambda m: print(m, flush=True))
     print(f"\nScore: 0 = no better than the usual level of the month, 1 = perfect\n{'':34}{'2021-2024 [95%, 4 years]':>28}{'hidden 2025':>13}")
     for key, name in (("march_value", "repeat March"), ("baseline", "simple rules (V1)"), ("model", "our model"),
-                      ("cheating", "cheating: trained on the future")):
+                      ("cheating", "cheating: test answers in training")):
         s, last = r["scores"][key], r["hidden_2025"].get(key)
         print(f"{name:34}{s['mean']:>8.3f} [{s['lo']:+.3f}, {s['hi']:+.3f}]{'' if last is None else format(last, '13.3f')}")
     e = r["example"]

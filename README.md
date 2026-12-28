@@ -8,7 +8,7 @@
 
 **TL;DR.** For diseases yes, for disasters only a little. Against the usual level of the month, our best submission has a skill of 0.51
 for dengue and 0.43 for malaria, but only 0.06 to 0.07 for floods, landslides and storms. It scores **0.271 on the public Kaggle board**
-(0 = usual level, 1 = perfect; simple rules reach 0.167). The version with our best local score did much worse in public. Four past
+(0 = usual level, 1 = perfect; simple rules reach 0.167). A disaster counts when at least one person was affected. The version with our best local score did much worse in public. Four past
 years are too few to choose between models that are almost equal.
 
 > **Keep this repo private until the competition ends on 31 March 2027, 23:59 UTC.** See [Status and sharing rules](#status-and-sharing-rules).
@@ -92,11 +92,11 @@ python scripts/demo.py --full   # adds the weekly step and the ranking step of V
 | Repeat March | 0.051 (−0.031 to +0.133) | 0.043 |
 | Simple rules (V1) | 0.127 (+0.053 to +0.200) | 0.128 |
 | **Our model (V6)** | **0.244** (+0.185 to +0.304) | **0.208** |
-| Cheating: trained on the future | 0.328 (+0.264 to +0.392) | not possible |
+| Cheating: trained on all rows, test answers included | 0.328 (+0.264 to +0.392) | not possible |
 
 - **This says nothing about Colombia.** It shows that the pipeline works, and that the honest estimate is close to the hidden result.
 - **Your numbers may differ a little** with other library versions: Python 3.10 gave 0.242 for our model instead of 0.244.
-- **The last row is wrong on purpose.** If training rows from the future slip in, the score looks 0.08 better. Nobody can repeat that in real life.
+- **The last row is wrong on purpose.** The model has seen the answers it is tested on, so the score looks 0.08 better. Nobody can repeat that in real life.
 
 ## What runs where
 
