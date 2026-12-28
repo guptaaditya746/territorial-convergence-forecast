@@ -1,0 +1,62 @@
+[
+ {
+  "id": 60465047,
+  "time_utc": "2026-12-25 23:23",
+  "file": "baseline.csv",
+  "public": 0.16741
+ },
+ {
+  "id": 60465160,
+  "time_utc": "2026-12-25 23:28",
+  "file": "blend.csv",
+  "public": 0.26127
+ },
+ {
+  "id": 60465261,
+  "time_utc": "2026-12-25 23:31",
+  "file": "regularized.csv",
+  "public": 0.26372
+ },
+ {
+  "id": 60465422,
+  "time_utc": "2026-12-25 23:37",
+  "file": "regularized.csv",
+  "public": 0.26673
+ },
+ {
+  "id": 60465885,
+  "time_utc": "2026-12-25 23:55",
+  "file": "horizon.csv",
+  "public": 0.26329
+ },
+ {
+  "id": 60465915,
+  "time_utc": "2026-12-25 23:56",
+  "file": "conservative.csv",
+  "public": 0.27042
+ },
+ {
+  "id": 60468015,
+  "time_utc": "2026-12-26 00:12",
+  "file": "weighted.csv",
+  "public": 0.27058
+ },
+ {
+  "id": 60468246,
+  "time_utc": "2026-12-26 00:15",
+  "file": "combined.csv",
+  "public": 0.26945
+ },
+ {
+  "id": 60468330,
+  "time_utc": "2026-12-26 00:16",
+  "file": "rank100.csv",
+  "public": 0.25537
+ },
+ {
+  "id": 60468587,
+  "time_utc": "2026-12-26 00:19",
+  "file": "rank60.csv",
+  "public": 0.26263
+ }
+]
