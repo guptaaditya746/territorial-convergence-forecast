@@ -95,6 +95,7 @@ python scripts/demo.py --full   # adds the weekly step and the ranking step of V
 | Cheating: trained on the future | 0.328 (+0.264 to +0.392) | not possible |
 
 - **This says nothing about Colombia.** It shows that the pipeline works, and that the honest estimate is close to the hidden result.
+- **Your numbers may differ a little** with other library versions: Python 3.10 gave 0.242 for our model instead of 0.244.
 - **The last row is wrong on purpose.** If training rows from the future slip in, the score looks 0.08 better. Nobody can repeat that in real life.
 
 ## What runs where
