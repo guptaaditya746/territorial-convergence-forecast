@@ -1,3 +1,4 @@
+# competition data, predictions and models never go into git
 *.csv
 *.parquet
 *.joblib
@@ -6,4 +7,18 @@
 *.ipynb_checkpoints/
 .kaggle/
 .env
+data/
+
 __pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+catboost_info/
+
+# output of scripts/demo.py
+demo_output/
+notebook_runs/
