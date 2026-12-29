@@ -1,5 +1,7 @@
 <h1 align="center">Territorial Convergence Forecast</h1>
 
+[Research guide](research/README.md) · [Paper draft](research/manuscript.md) · [Remote runs](research/REMOTE.md)
+
 <p align="center"><i>Can we see dengue, malaria, floods, landslides and storms coming one to three months ahead, for every municipality of Colombia?</i></p>
 
 <p align="center"><img alt="Kaggle: Ahead of Impact" src="https://img.shields.io/badge/Kaggle-Ahead%20of%20Impact-20beff"> <img alt="status: competition open" src="https://img.shields.io/badge/status-competition%20open-f2a900"> <a href="https://github.com/guptaaditya746/territorial-convergence-forecast/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/guptaaditya746/territorial-convergence-forecast/actions/workflows/ci.yml/badge.svg"></a> <img alt="python: 3.10+" src="https://img.shields.io/badge/python-3.10+-3776ab"></p>

@@ -1,0 +1,15 @@
+{
+  "project": "territorial-convergence-forecast",
+  "title": "Forecast stability",
+  "parameter": "historical window in years",
+  "grid": [
+    5,
+    8,
+    12
+  ],
+  "metric": "forecast skill",
+  "direction": "max",
+  "group": "non-overlapping year block",
+  "baseline": "original V8 labels",
+  "candidate": "four-week-normalised targets"
+}
